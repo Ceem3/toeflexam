@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 TOEFL iBT Simulation</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; color: #333; margin: 0; padding: 0; }
+        header { background: #005A8C; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .timer { font-size: 1.5em; font-weight: bold; background: #d9534f; padding: 5px 15px; border-radius: 5px; letter-spacing: 1px; }
+        .container { max-width: 800px; margin: 30px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1, h2, h3 { color: #005A8C; }
+        h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 30px; }
+        .instruction { background: #eef7fa; border-left: 4px solid #005A8C; padding: 10px 15px; margin-bottom: 20px; font-style: italic; }
+        .question-block { margin-bottom: 25px; }
+        .question-text { font-weight: bold; margin-bottom: 10px; font-size: 1.1em; }
+        .passage { background: #fdfdfd; border: 1px solid #ddd; padding: 15px; border-radius: 5px; line-height: 1.6; margin-bottom: 15px; }
+        input[type="text"], textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px; font-family: inherit; font-size: 1em; box-sizing: border-box; }
+        button { background: #005A8C; color: white; border: none; padding: 15px 20px; cursor: pointer; font-size: 1.1em; border-radius: 5px; width: 100%; font-weight: bold; transition: background 0.3s; }
+        button:hover { background: #004368; }
+        .hidden { display: none; }
+        #results { background: #d4edda; color: #155724; padding: 20px; border-radius: 5px; text-align: center; margin-top: 20px; border: 1px solid #c3e6cb; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div><strong>TOEFL iBT (2026 Edition)</strong></div>
+    <div class="timer" id="timer">90:00</div>
+</header>
+
+<div class="container" id="exam-container">
+    <h1>Full Practice Exam</h1>
+    <p>This exam mimics the new 90-minute format. Complete the sections below before time runs out.</p>
+
+    <h2>Section 1: Reading (~30 min)</h2>
+    <div class="instruction">New 2026 Task: Complete the Words. Fill in the missing letters based on context.</div>
+    <div class="question-block">
+        <div class="passage">
+            Prolonged periods of <strong>dr_ _ght</strong> can severely impact regional <strong>h_drol_gy</strong>. To mitigate these effects and protect communities, modern engineers must carefully manage <strong>w_t_r</strong> resources and develop robust infrastructure.
+        </div>
+        <label>Word 1 (dr_ _ght): <input type="text" id="r1" autocomplete="off"></label><br><br>
+        <label>Word 2 (h_drol_gy): <input type="text" id="r2" autocomplete="off"></label><br><br>
+        <label>Word 3 (w_t_r): <input type="text" id="r3" autocomplete="off"></label>
+    </div>
+
+    <h2>Section 2: Listening (~29 min)</h2>
+    <div class="instruction">New 2026 Task: Listen and Choose a Response. (Simulated via text transcript).</div>
+    <div class="question-block">
+        <div class="passage"><strong>Audio Transcript:</strong> "The statistical analysis of the mortality data is due on Friday, but the lab servers are down for maintenance."</div>
+        <p class="question-text">What is the most appropriate response?</p>
+        <label><input type="radio" name="l1" value="A"> A) I will run the regression models on my local Python environment instead.</label><br><br>
+        <label><input type="radio" name="l1" value="B"> B) The hospital records have been updated.</label><br><br>
+        <label><input type="radio" name="l1" value="C"> C) We should probably buy a new microphone.</label>
+    </div>
+
+    <h2>Section 3: Writing (~23 min)</h2>
+    
+    <div class="instruction">New 2026 Task: Build a Sentence. Unscramble the words to form a correct response.</div>
+    <div class="question-block">
+        <p class="question-text">Statement: What did your research on the regional climate shift conclude?</p>
+        <p><em>Words: analysis / the / statistical / mortality / of / reveals / trends / clear</em></p>
+        <input type="text" id="w1" placeholder="Type the correctly ordered sentence here..." autocomplete="off">
+    </div>
+
+    <div class="instruction">New 2026 Task: Write an Email (7 minutes).</div>
+    <div class="question-block">
+        <div class="passage"><strong>Situation:</strong> You are working on a complex technical report for your engineering class. You need to request a one-week extension from your professor to finalize your data.</div>
+        <p class="question-text">Write a brief email (50-75 words) explaining your situation.</p>
+        <textarea id="w2" rows="6" placeholder="Dear Professor..."></textarea>
+    </div>
+
+    <button onclick="submitExam()">Submit Exam</button>
+</div>
+
+<div class="container hidden" id="result-container">
+    <div id="results">
+        <h2>Exam Submitted!</h2>
+        <p>Your responses have been recorded.</p>
+        <p><em>Note: In the real 2026 TOEFL iBT, you will receive a 1-6 band score (aligned with CEFR) alongside the traditional 0-120 score within 72 hours.</em></p>
+    </div>
+</div>
+
+<script>
+    // 90 Minute Timer Logic
+    let timeRemaining = 90 * 60;
+    const timerDisplay = document.getElementById('timer');
+    const examContainer = document.getElementById('exam-container');
+    const resultContainer = document.getElementById('result-container');
+
+    const countdown = setInterval(() => {
+        const minutes = Math.floor(timeRemaining / 60);
+        let seconds = timeRemaining % 60;
+        if (seconds < 10) seconds = '0' + seconds;
+        
+        timerDisplay.textContent = `${minutes}:${seconds}`;
+        
+        if (timeRemaining <= 0) {
+            clearInterval(countdown);
+            alert("Time is up! Your exam will be submitted automatically.");
+            submitExam();
+        }
+        timeRemaining--;
+    }, 1000);
+
+    function submitExam() {
+        clearInterval(countdown);
+        examContainer.classList.add('hidden');
+        resultContainer.classList.remove('hidden');
+        timerDisplay.textContent = "00:00";
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
